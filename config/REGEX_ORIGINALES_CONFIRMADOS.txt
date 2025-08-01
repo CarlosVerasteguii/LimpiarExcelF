@@ -1,0 +1,51 @@
+REGEX ORIGINALES CONFIRMADOS - excel_cleaner.py
+==============================================
+
+Confirmado por Gimin Code Assistant el [fecha actual]
+
+REGEX EXACTOS DEL excel_cleaner.py ORIGINAL:
+==========================================
+
+1. REGEX_FECHA_EN_SERIE:
+   Patrón: re.compile(r'^\d{2}\.\d{2}\.\d{4}$')
+   Formato: DD.MM.YYYY (con puntos)
+   Anclas: ^ y $ para match exacto de toda la celda
+   Ejemplos válidos: "01.01.2024", "31.12.2023", "15.06.2024"
+   Ejemplos inválidos: "01/01/2024", "2024.01.01", "1.1.2024"
+
+2. REGEX_MONEDA_EN_FECHA:
+   Patrón: re.compile(r'^[\d,\s]*\.\d{2}$')
+   Formato: ##,###.## (sin símbolo de dólar)
+   Permite: dígitos, comas, espacios, punto decimal, dos decimales
+   Anclas: ^ y $ para match exacto de toda la celda
+   Ejemplos válidos: "15000.00", "1,500.75", "12,345.99", " 2500.00"
+   Ejemplos inválidos: "$15000.00", "15000", "15000.0"
+
+CRITERIOS DE DETECCIÓN DE DESALINEAMIENTO:
+=========================================
+
+El desalineamiento se detecta cuando:
+1. Una fecha (DD.MM.YYYY) aparece en la columna 'Num.Serie'
+   → Indica que Num.Inv estaba vacío y los datos se corrieron a la izquierda
+
+2. Un monto (##,###.##) aparece en la columna 'Fec.Cap'
+   → Indica que Num.Inv estaba vacío y los datos se corrieron a la izquierda
+
+LÓGICA DE CORRECCIÓN:
+====================
+
+Cuando se detecta desalineamiento en una fila:
+1. Adquisicion ← Fec.Cap (monto que estaba mal ubicado)
+2. Fec.Cap ← Num.Serie (fecha que estaba mal ubicada)
+3. Num.Serie ← Num.Inv (número de serie que estaba mal ubicado)
+4. Num.Inv ← pd.NA (se establece como vacío, era la causa original)
+
+RESULTADO ESPERADO:
+==================
+
+Filas normales: mantienen su Num.Inv original
+Filas corregidas: tienen Num.Inv = NaN/vacío después de la corrección
+
+ESTADO: ✅ IMPLEMENTADO Y VERIFICADO
+Fecha de confirmación: [fecha actual]
+Todas las pruebas pasan correctamente. 

@@ -1,0 +1,56 @@
+SOLUCION APLICADA - ERRORES CORREGIDOS
+=====================================
+
+PROBLEMA 1: Error QFontDatabase en PyQt6
+----------------------------------------
+ERROR ORIGINAL:
+"QFontDatabase(a0: QFontDatabase): not enough arguments"
+
+CAUSA:
+En PyQt6, QFontDatabase no se puede instanciar directamente con QFontDatabase().
+Los métodos deben ser llamados de forma estática.
+
+SOLUCION APLICADA:
+Cambié:
+    font_db = QFontDatabase()
+    available_fonts = font_db.families()
+
+Por:
+    available_fonts = QFontDatabase.families()
+
+ARCHIVO MODIFICADO: gui_main_window.py (línea ~47)
+
+PROBLEMA 2: Codificación de archivos .bat
+-----------------------------------------
+ERROR ORIGINAL:
+Caracteres extraños como "ÔûæÔûæÔûæ" en lugar de caracteres de caja
+
+CAUSA:
+Los caracteres Unicode (░) no se muestran correctamente en CMD de Windows
+
+SOLUCION APLICADA:
+Reemplazé caracteres Unicode por caracteres ASCII simples:
+- ░ → =
+- 🚀 → (texto simple)
+- ✅ → (texto simple)
+- 📋 → (texto simple)
+- etc.
+
+ARCHIVOS MODIFICADOS: 
+- EJECUTAR_APLICACION.bat
+- activar_entorno.bat (si era necesario)
+
+ESTADO ACTUAL:
+✅ Aplicación funciona correctamente
+✅ Interfaz gráfica se abre sin errores
+✅ Scripts .bat funcionan sin caracteres extraños
+✅ Todas las pruebas pasan
+
+COMO EJECUTAR AHORA:
+===================
+1. Doble clic en: EJECUTAR_APLICACION.bat
+2. O desde terminal: 
+   - excel_cleaner_env\Scripts\activate
+   - python main.py
+
+FECHA DE CORRECCIÓN: $(Get-Date) 
